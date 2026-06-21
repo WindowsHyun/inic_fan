@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import logging
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 
 from .cloud import InicCloud, InicCloudError
+
+_LOGGER = logging.getLogger(__name__)
 from .const import (
     CONF_COUNTRY_CODE,
     CONF_DP_CHILD_LOCK,
@@ -75,9 +78,11 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     user_input.get(CONF_COUNTRY_CODE, DEFAULT_COUNTRY_CODE),
                 )
                 devices = await self.hass.async_add_executor_job(cloud.get_devices)
-            except InicCloudError:
+            except InicCloudError as err:
+                _LOGGER.error("iNIC cloud auth error: %s", err)
                 errors["base"] = "invalid_auth"
-            except Exception:
+            except Exception as err:
+                _LOGGER.error("iNIC connection error: %s", err)
                 errors["base"] = "cannot_connect"
             else:
                 if not devices:

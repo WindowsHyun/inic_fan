@@ -81,7 +81,7 @@ class InicCloud:
         """Authenticate with iNIC app credentials. Raises InicCloudError on failure."""
         self._base_token()
 
-        pwd_hash = hashlib.md5(password.encode()).hexdigest()
+        pwd_hash = hashlib.md5(password.encode()).hexdigest().upper()
         resp = self._post(
             f"/v1.0/apps/{APP_KEY}/user/login",
             {
