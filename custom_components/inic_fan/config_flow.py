@@ -23,6 +23,7 @@ from .const import (
     CONF_PASSWORD,
     CONF_PROTOCOL_VERSION,
     CONF_REGION,
+    CONF_SETUP_MODE,
     CONF_SPEED_COUNT,
     DEFAULT_COUNTRY_CODE,
     DEFAULT_DP_CHILD_LOCK,
@@ -36,6 +37,8 @@ from .const import (
     DEFAULT_SPEED_COUNT,
     DOMAIN,
     REGIONS,
+    SETUP_MODE_CLOUD,
+    SETUP_MODE_MANUAL,
 )
 
 
@@ -63,9 +66,34 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._data: dict = {}
 
     # ------------------------------------------------------------------
-    # Step 1: region + email + password
+    # Step 1: choose setup mode
     # ------------------------------------------------------------------
     async def async_step_user(self, user_input=None):
+        if user_input is not None:
+            mode = user_input[CONF_SETUP_MODE]
+            self._data[CONF_SETUP_MODE] = mode
+            if mode == SETUP_MODE_MANUAL:
+                return await self.async_step_manual()
+            return await self.async_step_login()
+
+        return self.async_show_form(
+            step_id="user",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_SETUP_MODE, default=SETUP_MODE_CLOUD): vol.In(
+                        {
+                            SETUP_MODE_CLOUD: "클라우드 자동 연동 (이메일/비밀번호)",
+                            SETUP_MODE_MANUAL: "직접 입력 (device_id + local_key)",
+                        }
+                    ),
+                }
+            ),
+        )
+
+    # ------------------------------------------------------------------
+    # Step 2a: cloud login (email + password)
+    # ------------------------------------------------------------------
+    async def async_step_login(self, user_input=None):
         errors = {}
         if user_input is not None:
             region = user_input[CONF_REGION]
@@ -87,7 +115,6 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else:
                 if not devices:
                     return self.async_abort(reason="no_devices")
-                # LAN scan to discover current IPs (fallback: cloud API ip field)
                 device_ids = [d["id"] for d in devices]
                 lan_ips = await self.hass.async_add_executor_job(_scan_lan, device_ids)
                 for dev in devices:
@@ -98,7 +125,7 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 return await self.async_step_device()
 
         return self.async_show_form(
-            step_id="user",
+            step_id="login",
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_REGION, default=DEFAULT_REGION): vol.In(REGIONS),
@@ -111,7 +138,58 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     # ------------------------------------------------------------------
-    # Step 2: pick device + confirm/override IP
+    # Step 2b: manual entry (device_id + local_key + IP)
+    # ------------------------------------------------------------------
+    async def async_step_manual(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            host = (user_input.get(CONF_HOST) or "").strip()
+            if not host:
+                # Try LAN scan with the provided device_id
+                dev_id = (user_input.get(CONF_DEVICE_ID) or "").strip()
+                if dev_id:
+                    lan_ips = await self.hass.async_add_executor_job(
+                        _scan_lan, [dev_id]
+                    )
+                    host = lan_ips.get(dev_id, "")
+            if not host:
+                errors[CONF_HOST] = "ip_required"
+            else:
+                self._data.update(
+                    {
+                        CONF_DEVICE_ID: (user_input.get(CONF_DEVICE_ID) or "").strip(),
+                        CONF_LOCAL_KEY: (user_input.get(CONF_LOCAL_KEY) or "").strip(),
+                        CONF_HOST: host,
+                        CONF_SPEED_COUNT: user_input.get(CONF_SPEED_COUNT, DEFAULT_SPEED_COUNT),
+                        CONF_PROTOCOL_VERSION: user_input.get(
+                            CONF_PROTOCOL_VERSION, DEFAULT_PROTOCOL_VERSION
+                        ),
+                    }
+                )
+                name = user_input.get("name", "iNIC Fan").strip() or "iNIC Fan"
+                return self.async_create_entry(title=name, data=self._data)
+
+        return self.async_show_form(
+            step_id="manual",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_DEVICE_ID): str,
+                    vol.Required(CONF_LOCAL_KEY): str,
+                    vol.Optional(CONF_HOST, default=""): str,
+                    vol.Optional("name", default="iNIC Fan"): str,
+                    vol.Optional(
+                        CONF_SPEED_COUNT, default=DEFAULT_SPEED_COUNT
+                    ): vol.All(int, vol.Range(min=1, max=16)),
+                    vol.Optional(
+                        CONF_PROTOCOL_VERSION, default=DEFAULT_PROTOCOL_VERSION
+                    ): vol.In([3.1, 3.3, 3.4]),
+                }
+            ),
+            errors=errors,
+        )
+
+    # ------------------------------------------------------------------
+    # Step 3 (cloud path): pick device + confirm/override IP
     # ------------------------------------------------------------------
     async def async_step_device(self, user_input=None):
         errors = {}
@@ -122,7 +200,6 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if device is None:
                 return self.async_abort(reason="device_not_found")
 
-            # Prefer form input; fall back to auto-discovered IP
             host = (user_input.get(CONF_HOST) or "").strip() or device.get("_host", "")
             if not host:
                 errors["base"] = "ip_required"

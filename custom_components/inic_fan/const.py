@@ -1,5 +1,10 @@
 DOMAIN = "inic_fan"
 
+# Setup mode
+CONF_SETUP_MODE = "setup_mode"
+SETUP_MODE_CLOUD = "cloud"
+SETUP_MODE_MANUAL = "manual"
+
 # Cloud auth
 CONF_EMAIL = "email"
 CONF_PASSWORD = "password"

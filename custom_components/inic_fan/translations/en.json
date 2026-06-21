@@ -2,6 +2,13 @@
   "config": {
     "step": {
       "user": {
+        "title": "iNIC Fan — Setup",
+        "description": "Choose how to set up the integration.",
+        "data": {
+          "setup_mode": "Setup method"
+        }
+      },
+      "login": {
         "title": "iNIC Fan — Sign In",
         "description": "Sign in with your iNIC app account.",
         "data": {
@@ -9,6 +16,18 @@
           "email": "Email",
           "password": "Password",
           "country_code": "Country Code (Korea: 82)"
+        }
+      },
+      "manual": {
+        "title": "iNIC Fan — Manual Setup",
+        "description": "Enter the fan's credentials directly. See README for how to obtain device_id and local_key.",
+        "data": {
+          "device_id": "Device ID",
+          "local_key": "Local Key",
+          "host": "IP Address (leave blank to auto-scan)",
+          "name": "Device name",
+          "speed_count": "Speed levels (iSC01=10, iSC02=4)",
+          "protocol_version": "Protocol version (usually 3.3)"
         }
       },
       "device": {
