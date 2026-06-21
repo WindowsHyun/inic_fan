@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "iNIC Fan — Sign In",
+        "description": "Sign in with your iNIC app account.",
+        "data": {
+          "region": "Server Region",
+          "email": "Email",
+          "password": "Password",
+          "country_code": "Country Code (Korea: 82)"
+        }
+      },
+      "device": {
+        "title": "iNIC Fan — Select Device",
+        "description": "Found {device_count} device(s), {auto_count} IP(s) auto-detected. Leave IP blank to use auto-detected address.",
+        "data": {
+          "device_id": "Device",
+          "host": "IP Address (leave blank if auto-detected)",
+          "speed_count": "Speed levels (iSC01=10, iSC02=4)",
+          "protocol_version": "Protocol version (usually 3.3)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Incorrect email or password.",
+      "cannot_connect": "Cannot reach server. Check the region setting.",
+      "ip_required": "IP address not found automatically. Enter the fan's IP address manually."
+    },
+    "abort": {
+      "device_not_found": "Selected device not found.",
+      "no_devices": "No devices found on this account. Check your app account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "iNIC Fan — Data Points (Advanced)",
+        "data": {
+          "dp_switch": "Power DP",
+          "dp_mode": "Mode DP",
+          "dp_speed": "Speed DP",
+          "dp_h_swing": "Horizontal Swing DP",
+          "dp_v_swing": "Vertical Swing DP",
+          "dp_child_lock": "Child Lock DP"
+        }
+      }
+    }
+  }
+}

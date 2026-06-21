@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "아이닉 선풍기 — 로그인",
+        "description": "iNIC 앱 계정으로 로그인하세요.",
+        "data": {
+          "region": "서버 지역",
+          "email": "이메일",
+          "password": "비밀번호",
+          "country_code": "국가 코드 (한국: 82)"
+        }
+      },
+      "device": {
+        "title": "아이닉 선풍기 — 기기 선택",
+        "description": "{device_count}개 기기 발견, {auto_count}개 IP 자동 감지됨. IP가 자동 감지된 경우 빈칸으로 두세요.",
+        "data": {
+          "device_id": "기기",
+          "host": "IP 주소 (자동 감지된 경우 빈칸)",
+          "speed_count": "풍속 단계 수 (iSC01=10, iSC02=4)",
+          "protocol_version": "프로토콜 버전 (보통 3.3)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "cannot_connect": "서버에 연결할 수 없습니다. 지역 설정을 확인하세요.",
+      "ip_required": "IP 주소를 자동으로 찾지 못했습니다. 선풍기 IP 주소를 직접 입력하세요."
+    },
+    "abort": {
+      "device_not_found": "선택한 기기를 찾을 수 없습니다.",
+      "no_devices": "계정에 등록된 기기가 없습니다. 앱 계정을 확인하세요."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "아이닉 선풍기 — 데이터 포인트 (고급)",
+        "data": {
+          "dp_switch": "전원 DP",
+          "dp_mode": "모드 DP",
+          "dp_speed": "풍속 DP",
+          "dp_h_swing": "수평 진동 DP",
+          "dp_v_swing": "수직 진동 DP",
+          "dp_child_lock": "어린이 잠금 DP"
+        }
+      }
+    }
+  }
+}

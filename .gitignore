@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.xapk
+*.apk
+inic_robot_extracted/
+inic_robot_decompiled/
+xapk_extracted/
+xapk_decompiled/
+.cate/

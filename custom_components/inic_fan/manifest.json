@@ -1,0 +1,10 @@
+{
+  "domain": "inic_fan",
+  "name": "iNIC Fan",
+  "version": "1.0.0",
+  "config_flow": true,
+  "documentation": "https://github.com/YOUR_REPO/ha-inic-fan",
+  "requirements": ["tinytuya>=1.13.0", "requests>=2.28.0"],
+  "codeowners": [],
+  "iot_class": "local_polling"
+}
