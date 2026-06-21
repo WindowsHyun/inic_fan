@@ -2,53 +2,20 @@
   "config": {
     "step": {
       "user": {
-        "title": "아이닉 선풍기 — 설치",
-        "description": "설정 방법을 선택하세요.",
+        "title": "아이닉 선풍기 — 로컬 설치",
+        "description": "로컬 Tuya 접속 정보를 입력합니다. 클라우드 로그인은 사용하지 않습니다.",
         "data": {
-          "setup_mode": "설정 방법"
-        }
-      },
-      "login": {
-        "title": "아이닉 선풍기 — 로그인",
-        "description": "iNIC 앱 계정으로 로그인하세요.",
-        "data": {
-          "region": "서버 지역",
-          "email": "이메일",
-          "password": "비밀번호",
-          "country_code": "국가 코드 (한국: 82)"
-        }
-      },
-      "manual": {
-        "title": "아이닉 선풍기 — 직접 입력",
-        "description": "선풍기의 자격증명을 직접 입력합니다. device_id와 local_key를 확인하는 방법은 README를 참고하세요.",
-        "data": {
-          "device_id": "기기 ID",
+          "device_id": "기기 ID / 가상 ID",
           "local_key": "로컬 키",
-          "host": "IP 주소 (자동 탐색하려면 빈칸)",
+          "host": "IP 주소",
           "name": "기기 이름",
-          "speed_count": "풍속 단계 수 (iSC01=10, iSC02=4)",
-          "protocol_version": "프로토콜 버전 (보통 3.3)"
-        }
-      },
-      "device": {
-        "title": "아이닉 선풍기 — 기기 선택",
-        "description": "{device_count}개 기기 발견, {auto_count}개 IP 자동 감지됨. IP가 자동 감지된 경우 빈칸으로 두세요.",
-        "data": {
-          "device_id": "기기",
-          "host": "IP 주소 (자동 감지된 경우 빈칸)",
           "speed_count": "풍속 단계 수 (iSC01=10, iSC02=4)",
           "protocol_version": "프로토콜 버전 (보통 3.3)"
         }
       }
     },
     "error": {
-      "invalid_auth": "이메일 또는 비밀번호가 올바르지 않습니다.",
-      "cannot_connect": "서버에 연결할 수 없습니다. 지역 설정을 확인하세요.",
-      "ip_required": "IP 주소를 자동으로 찾지 못했습니다. 선풍기 IP 주소를 직접 입력하세요."
-    },
-    "abort": {
-      "device_not_found": "선택한 기기를 찾을 수 없습니다.",
-      "no_devices": "계정에 등록된 기기가 없습니다. 앱 계정을 확인하세요."
+      "required": "필수 항목입니다"
     }
   },
   "options": {
