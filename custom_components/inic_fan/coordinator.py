@@ -58,7 +58,10 @@ class InicFanCoordinator(DataUpdateCoordinator):
 
     def set_dp(self, dp: int, value: Any) -> None:
         device = self._get_device()
-        device.set_dp(value, dp)
+        if hasattr(device, "set_dp"):
+            device.set_dp(value, dp)
+            return
+        device.set_value(dp, value)
 
 
 async def async_get_coordinator(
