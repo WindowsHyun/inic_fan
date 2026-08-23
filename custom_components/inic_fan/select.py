@@ -13,11 +13,14 @@ from .const import (
     CONF_DEVICE_ID,
     CONF_DP_COUNTDOWN,
     CONF_DP_H_SWING,
+    CONF_DP_V_SWING,
     COUNTDOWN_OPTIONS,
     DEFAULT_DP_COUNTDOWN,
     DEFAULT_DP_H_SWING,
+    DEFAULT_DP_V_SWING,
     DOMAIN,
     SWING_ANGLE_OPTIONS,
+    V_SWING_OPTIONS,
 )
 from .coordinator import InicFanCoordinator, async_get_coordinator
 
@@ -30,6 +33,7 @@ async def async_setup_entry(
     coordinator, cfg = await async_get_coordinator(hass, entry)
     async_add_entities([
         InicFanSwingAngleSelect(coordinator, entry, cfg),
+        InicFanVerticalSwingSelect(coordinator, entry, cfg),
         InicFanCountdownSelect(coordinator, entry, cfg),
     ])
 
@@ -65,7 +69,7 @@ class _InicFanBaseSelect(CoordinatorEntity, SelectEntity):
 class InicFanSwingAngleSelect(_InicFanBaseSelect):
     _attr_translation_key = "swing_angle"
     _attr_options = SWING_ANGLE_OPTIONS
-    _attr_icon = "mdi:arrow-oscillating"
+    _attr_icon = "mdi:arrow-left-right"
 
     def __init__(
         self,
@@ -87,6 +91,34 @@ class InicFanSwingAngleSelect(_InicFanBaseSelect):
 
     async def async_select_option(self, option: str) -> None:
         if option in SWING_ANGLE_OPTIONS:
+            await self._async_set_dp(self._dp, option)
+
+
+class InicFanVerticalSwingSelect(_InicFanBaseSelect):
+    _attr_translation_key = "vertical_swing"
+    _attr_options = V_SWING_OPTIONS
+    _attr_icon = "mdi:arrow-up-down"
+
+    def __init__(
+        self,
+        coordinator: InicFanCoordinator,
+        entry: ConfigEntry,
+        cfg: dict,
+    ) -> None:
+        super().__init__(coordinator, entry, cfg)
+        self._attr_unique_id = f"{entry.entry_id}_vertical_swing"
+        self._dp = cfg.get(CONF_DP_V_SWING, DEFAULT_DP_V_SWING)
+
+    @property
+    def current_option(self) -> str | None:
+        val = self._dps.get(self._dp)
+        if val is None:
+            return None
+        s = str(val)
+        return s if s in V_SWING_OPTIONS else None
+
+    async def async_select_option(self, option: str) -> None:
+        if option in V_SWING_OPTIONS:
             await self._async_set_dp(self._dp, option)
 
 

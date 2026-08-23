@@ -9,7 +9,9 @@ from .const import (
     CONF_DP_CHILD_LOCK,
     CONF_DP_COUNTDOWN,
     CONF_DP_H_SWING,
+    CONF_DP_MEMORY,
     CONF_DP_MODE,
+    CONF_DP_MUTE,
     CONF_DP_SPEED,
     CONF_DP_SWITCH,
     CONF_DP_V_SWING,
@@ -20,7 +22,9 @@ from .const import (
     DEFAULT_DP_CHILD_LOCK,
     DEFAULT_DP_COUNTDOWN,
     DEFAULT_DP_H_SWING,
+    DEFAULT_DP_MEMORY,
     DEFAULT_DP_MODE,
+    DEFAULT_DP_MUTE,
     DEFAULT_DP_SPEED,
     DEFAULT_DP_SWITCH,
     DEFAULT_DP_V_SWING,
@@ -117,6 +121,14 @@ class InicFanOptionsFlow(config_entries.OptionsFlow):
                     vol.Optional(
                         CONF_DP_CHILD_LOCK,
                         default=d.get(CONF_DP_CHILD_LOCK, DEFAULT_DP_CHILD_LOCK),
+                    ): int,
+                    vol.Optional(
+                        CONF_DP_MUTE,
+                        default=d.get(CONF_DP_MUTE, DEFAULT_DP_MUTE),
+                    ): int,
+                    vol.Optional(
+                        CONF_DP_MEMORY,
+                        default=d.get(CONF_DP_MEMORY, DEFAULT_DP_MEMORY),
                     ): int,
                 }
             ),

@@ -27,11 +27,24 @@
           "dp_mode": "Mode DP",
           "dp_speed": "Speed DP",
           "dp_h_swing": "Horizontal Swing DP",
-          "dp_v_swing": "Vertical Swing DP",
-          "dp_countdown": "Countdown DP",
-          "dp_child_lock": "Child Lock DP"
+          "dp_v_swing": "Vertical Swing DP (6)",
+          "dp_countdown": "Countdown DP (22)",
+          "dp_child_lock": "Child Lock DP (12)",
+          "dp_mute": "Mute DP (101)",
+          "dp_memory": "Memory Function DP (102)"
         }
       }
+    }
+  },
+  "entity": {
+    "select": {
+      "swing_angle": {"name": "Horizontal swing angle"},
+      "vertical_swing": {"name": "Vertical swing"},
+      "countdown": {"name": "Countdown"}
+    },
+    "switch": {
+      "mute": {"name": "Mute"},
+      "memory_fun": {"name": "Memory function"}
     }
   }
 }

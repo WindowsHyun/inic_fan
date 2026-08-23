@@ -27,11 +27,24 @@
           "dp_mode": "모드 DP",
           "dp_speed": "풍속 DP",
           "dp_h_swing": "수평 진동 DP",
-          "dp_v_swing": "수직 진동 DP",
-          "dp_countdown": "꺼짐 타이머 DP",
-          "dp_child_lock": "어린이 잠금 DP"
+          "dp_v_swing": "수직 회전 DP (6)",
+          "dp_countdown": "꺼짐 타이머 DP (22)",
+          "dp_child_lock": "어린이 잠금 DP (12)",
+          "dp_mute": "무음 DP (101)",
+          "dp_memory": "설정 기억 DP (102)"
         }
       }
+    }
+  },
+  "entity": {
+    "select": {
+      "swing_angle": {"name": "좌우 회전 각도"},
+      "vertical_swing": {"name": "상하 회전"},
+      "countdown": {"name": "꺼짐 타이머"}
+    },
+    "switch": {
+      "mute": {"name": "무음"},
+      "memory_fun": {"name": "설정 기억"}
     }
   }
 }
