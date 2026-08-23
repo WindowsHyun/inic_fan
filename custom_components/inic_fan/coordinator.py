@@ -54,7 +54,15 @@ class InicFanCoordinator(DataUpdateCoordinator):
         status = device.status()
         if "Error" in status:
             raise ConnectionError(status["Error"])
-        return status.get("dps", {})
+        raw_dps = status.get("dps", {})
+        dps = {}
+        for k, v in raw_dps.items():
+            dps[k] = v
+            try:
+                dps[int(k)] = v
+            except (ValueError, TypeError):
+                pass
+        return dps
 
     def set_dp(self, dp: int, value: Any) -> None:
         device = self._get_device()
