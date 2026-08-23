@@ -7,6 +7,7 @@ from homeassistant.core import callback
 from .const import (
     CONF_DEVICE_ID,
     CONF_DP_CHILD_LOCK,
+    CONF_DP_COUNTDOWN,
     CONF_DP_H_SWING,
     CONF_DP_MODE,
     CONF_DP_SPEED,
@@ -17,6 +18,7 @@ from .const import (
     CONF_PROTOCOL_VERSION,
     CONF_SPEED_COUNT,
     DEFAULT_DP_CHILD_LOCK,
+    DEFAULT_DP_COUNTDOWN,
     DEFAULT_DP_H_SWING,
     DEFAULT_DP_MODE,
     DEFAULT_DP_SPEED,
@@ -68,7 +70,7 @@ class InicFanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     ),
                     vol.Optional(
                         CONF_PROTOCOL_VERSION, default=DEFAULT_PROTOCOL_VERSION
-                    ): vol.In([3.1, 3.3, 3.4]),
+                    ): vol.In([3.1, 3.3, 3.4, 3.5]),
                 }
             ),
             errors=errors,
@@ -107,6 +109,10 @@ class InicFanOptionsFlow(config_entries.OptionsFlow):
                     ): int,
                     vol.Optional(
                         CONF_DP_V_SWING, default=d.get(CONF_DP_V_SWING, DEFAULT_DP_V_SWING)
+                    ): int,
+                    vol.Optional(
+                        CONF_DP_COUNTDOWN,
+                        default=d.get(CONF_DP_COUNTDOWN, DEFAULT_DP_COUNTDOWN),
                     ): int,
                     vol.Optional(
                         CONF_DP_CHILD_LOCK,

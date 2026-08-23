@@ -9,3 +9,6 @@ inic_robot_decompiled/
 xapk_extracted/
 xapk_decompiled/
 .cate/
+tinytuya.json
+snapshot.json
+devices.json

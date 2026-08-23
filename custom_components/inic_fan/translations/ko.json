@@ -28,6 +28,7 @@
           "dp_speed": "풍속 DP",
           "dp_h_swing": "수평 진동 DP",
           "dp_v_swing": "수직 진동 DP",
+          "dp_countdown": "꺼짐 타이머 DP",
           "dp_child_lock": "어린이 잠금 DP"
         }
       }

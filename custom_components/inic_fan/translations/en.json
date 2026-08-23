@@ -28,6 +28,7 @@
           "dp_speed": "Speed DP",
           "dp_h_swing": "Horizontal Swing DP",
           "dp_v_swing": "Vertical Swing DP",
+          "dp_countdown": "Countdown DP",
           "dp_child_lock": "Child Lock DP"
         }
       }
