@@ -19,8 +19,12 @@ from .const import (
     DEFAULT_DP_H_SWING,
     DEFAULT_DP_V_SWING,
     DOMAIN,
-    SWING_ANGLE_OPTIONS,
+    H_SWING_OPTION_TO_RAW,
+    H_SWING_OPTIONS,
+    H_SWING_RAW_TO_OPTION,
+    V_SWING_OPTION_TO_RAW,
     V_SWING_OPTIONS,
+    V_SWING_RAW_TO_OPTION,
 )
 from .coordinator import InicFanCoordinator, async_get_coordinator
 
@@ -68,7 +72,7 @@ class _InicFanBaseSelect(CoordinatorEntity, SelectEntity):
 
 class InicFanSwingAngleSelect(_InicFanBaseSelect):
     _attr_translation_key = "swing_angle"
-    _attr_options = SWING_ANGLE_OPTIONS
+    _attr_options = H_SWING_OPTIONS
     _attr_icon = "mdi:arrow-left-right"
 
     def __init__(
@@ -86,12 +90,12 @@ class InicFanSwingAngleSelect(_InicFanBaseSelect):
         val = self._dps.get(self._dp)
         if val is None:
             return None
-        s = str(val)
-        return s if s in SWING_ANGLE_OPTIONS else None
+        return H_SWING_RAW_TO_OPTION.get(str(val))
 
     async def async_select_option(self, option: str) -> None:
-        if option in SWING_ANGLE_OPTIONS:
-            await self._async_set_dp(self._dp, option)
+        raw = H_SWING_OPTION_TO_RAW.get(option)
+        if raw is not None:
+            await self._async_set_dp(self._dp, raw)
 
 
 class InicFanVerticalSwingSelect(_InicFanBaseSelect):
@@ -114,12 +118,12 @@ class InicFanVerticalSwingSelect(_InicFanBaseSelect):
         val = self._dps.get(self._dp)
         if val is None:
             return None
-        s = str(val)
-        return s if s in V_SWING_OPTIONS else None
+        return V_SWING_RAW_TO_OPTION.get(str(val))
 
     async def async_select_option(self, option: str) -> None:
-        if option in V_SWING_OPTIONS:
-            await self._async_set_dp(self._dp, option)
+        raw = V_SWING_OPTION_TO_RAW.get(option)
+        if raw is not None:
+            await self._async_set_dp(self._dp, raw)
 
 
 class InicFanCountdownSelect(_InicFanBaseSelect):

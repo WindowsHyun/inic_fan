@@ -84,7 +84,6 @@ class InicFanEntity(CoordinatorEntity, FanEntity):
         return (
             FanEntityFeature.SET_SPEED
             | FanEntityFeature.PRESET_MODE
-            | FanEntityFeature.OSCILLATE
             | FanEntityFeature.TURN_ON
             | FanEntityFeature.TURN_OFF
         )

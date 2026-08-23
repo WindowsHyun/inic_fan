@@ -41,6 +41,23 @@ PRESET_AUTO = "auto"
 PRESET_3D = "3Dmode"
 PRESET_MODES = [PRESET_NORMAL, PRESET_NATURAL, PRESET_SLEEP, PRESET_AUTO, PRESET_3D]
 
-SWING_ANGLE_OPTIONS = ["Cancel", "60", "90", "120", "150", "0"]
-V_SWING_OPTIONS = ["Stop", "Run"]
+H_SWING_RAW_TO_OPTION = {
+    "Cancel": "해제",
+    "0": "해제",
+    "60": "60°",
+    "90": "90°",
+    "120": "120°",
+    "150": "150°",
+}
+H_SWING_OPTION_TO_RAW = {
+    "해제": "Cancel",
+    "60°": "60",
+    "90°": "90",
+    "120°": "120",
+    "150°": "150",
+}
+H_SWING_OPTIONS = list(H_SWING_OPTION_TO_RAW)
+V_SWING_RAW_TO_OPTION = {"Stop": "아니오", "Run": "예"}
+V_SWING_OPTION_TO_RAW = {"아니오": "Stop", "예": "Run"}
+V_SWING_OPTIONS = list(V_SWING_OPTION_TO_RAW)
 COUNTDOWN_OPTIONS = ["cancel", "1h", "2h", "4h", "8h", "12h"]
